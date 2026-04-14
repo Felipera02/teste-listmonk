@@ -1,0 +1,33 @@
+services:
+
+  # Instala/migra o schema no Postgres na primeira vez (ou após upgrade)
+  listmonk-init:
+    image: listmonk/listmonk:latest
+    container_name: listmonk-init
+    env_file: .env
+    volumes:
+      - ./config.toml:/listmonk/config.toml:ro
+    command: ["./listmonk", "--config", "config.toml", "--install", "--idempotent", "--yes"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: "no"
+
+  listmonk:
+    image: listmonk/listmonk:latest
+    container_name: listmonk
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    env_file: .env
+    volumes:
+      - ./config.toml:/listmonk/config.toml:ro
+      # Arquivos públicos servidos em http://localhost:9000/public/...
+      - ./custom/static/logo.png:/listmonk/static/public/logo.png:ro
+      - ./custom/public/theme.css:/listmonk/static/public/theme.css:ro
+      - ./custom/templates/unsubscribe.html:/listmonk/static/public/unsubscribe.html:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      listmonk-init:
+        condition: service_completed_successfully
+    command: ["./listmonk", "--config", "config.toml"]

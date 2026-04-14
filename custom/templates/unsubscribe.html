@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancelamento de inscrição — ezaligner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: #f8f4fc;
+      color: #2d2d2d;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0cce8;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(124, 0, 181, 0.07);
+    }
+
+    .card img.logo {
+      max-width: 180px;
+      margin-bottom: 32px;
+    }
+
+    .icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      color: #7c00b5;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e0cce8;
+      margin: 28px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #7c00b5;
+      color: #fff;
+      border-radius: 8px;
+      padding: 11px 28px;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .btn:hover { background: #5a0083; }
+
+    .accent { color: #7ed8c8; font-weight: bold; }
+
+    footer {
+      margin-top: 32px;
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img
+      class="logo"
+      src="/public/logo.png"
+      alt="ezaligner"
+      onerror="this.style.display='none'"
+    />
+
+    <div class="icon">&#10003;</div>
+
+    <h1>Inscrição cancelada com sucesso</h1>
+
+    <p>
+      Você foi removido da nossa lista de e-mails e não receberá
+      mais comunicações da <span class="accent">ezaligner</span>.
+    </p>
+
+    <p>
+      Se isso foi um engano ou se quiser se inscrever novamente
+      no futuro, entre em contato conosco.
+    </p>
+
+    <div class="divider"></div>
+
+    <a class="btn" href="https://www.ezaligner.com.br">
+      Voltar ao site
+    </a>
+
+    <footer>
+      ezaligner &reg; &mdash; Todos os direitos reservados
+    </footer>
+  </div>
+</body>
+</html>

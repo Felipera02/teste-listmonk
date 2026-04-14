@@ -1,0 +1,123 @@
+/* ezaligner — tema Listmonk
+   Primário : #7c00b5 (roxo)
+   Secundário: #7ed8c8 (aqua)
+*/
+
+:root {
+  --color-primary:       #7c00b5;
+  --color-primary-dark:  #5a0083;
+  --color-primary-light: #a133d4;
+  --color-accent:        #7ed8c8;
+  --color-accent-dark:   #55b8a6;
+  --color-text:          #2d2d2d;
+  --color-bg:            #ffffff;
+  --color-bg-soft:       #f8f4fc;
+  --color-border:        #e0cce8;
+  --radius:              8px;
+  --font: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ── Corpo e tipografia ── */
+body {
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* ── Botões ── */
+button,
+.button,
+input[type="submit"] {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  transition: background 0.2s;
+}
+button:hover,
+.button:hover,
+input[type="submit"]:hover {
+  background: var(--color-primary-dark);
+}
+
+/* ── Cabeçalho / logo ── */
+header,
+.header,
+nav.navbar {
+  background: var(--color-primary);
+  color: #fff;
+}
+nav.navbar a,
+header a {
+  color: #fff;
+}
+
+/* ── Cards / painéis ── */
+.card,
+.box,
+.panel {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-family: var(--font);
+  outline-color: var(--color-primary);
+}
+
+/* ── Destaques / badges ── */
+.tag,
+.badge {
+  background: var(--color-accent);
+  color: var(--color-text);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+/* ── Páginas públicas (opt-in, unsubscribe) ── */
+.wrap {
+  max-width: 520px;
+  margin: 60px auto;
+  padding: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  text-align: center;
+}
+.wrap img.logo {
+  max-width: 200px;
+  margin-bottom: 24px;
+}
+.wrap h1 {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+.wrap p {
+  color: #555;
+  line-height: 1.6;
+}
